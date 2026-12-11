@@ -155,6 +155,7 @@
   .flashcard.dragging { transition: none; }
   .flashcard.fly-right { transition: transform 0.35s ease-in; transform: translateX(120vw) rotate(20deg) !important; }
   .flashcard.fly-left  { transition: transform 0.35s ease-in; transform: translateX(-120vw) rotate(-20deg) !important; }
+  .flashcard.fly-up    { transition: transform 0.35s ease-in; transform: translateY(-120vh) !important; }
   .card-inner {
     position: absolute; inset: 0;
     transform-style: preserve-3d;
@@ -279,8 +280,20 @@
   .feedback { min-height: 1.7em; font-weight: 700; margin-bottom: 8px; font-size: 1.02rem; }
   .feedback.ok { color: #4ade80; }
   .feedback.ng { color: var(--wrong); }
+  /* 惜しい(1文字違い・アクセント記号違い) */
+  .feedback.close { color: #fbbf24; }
+  .feedback mark { background: rgba(251, 191, 36, 0.3); color: #fff; text-decoration: underline; text-underline-offset: 3px; border-radius: 3px; padding: 0 1px; }
+  .feedback-sub { margin-top: 4px; color: var(--sub); font-size: 0.86rem; font-weight: 600; }
+  input.input-close { border-color: #fbbf24 !important; box-shadow: 0 0 16px rgba(251, 191, 36, 0.35) !important; animation: shake 0.45s ease; }
+  /* 自分用メモ */
+  .word-note { color: #fde68a; font-size: 0.84rem; font-weight: 600; line-height: 1.5; max-height: 70px; overflow-y: auto; white-space: pre-wrap; }
+  .quiz-note { text-align: center; margin-top: 12px; }
+  .feedback .word-note { margin-top: 6px; }
 
   .controls { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+  /* フラッシュカードの判定ボタン3つは、スマホでも1行に収める */
+  .judge-btns { flex-wrap: nowrap; }
+  .judge-btns button { flex: 1; min-width: 0; max-width: 140px; padding-left: 6px; padding-right: 6px; }
 
   /* ===== 結果画面 ===== */
   .result-panel { text-align: center; }
@@ -300,6 +313,7 @@
   .ring-label .rate small { font-size: 1rem; color: var(--sub); }
   .result-msg { font-size: 1.1rem; font-weight: 700; margin: 6px 0 4px; }
   .result-sub { color: var(--sub); font-size: 0.9rem; margin-bottom: 14px; }
+  .missed-list { display: grid; gap: 7px; margin: -4px 0 14px; max-height: 300px; overflow-y: auto; }
 
   /* ===== 紙吹雪 ===== */
   .confetti {
@@ -317,6 +331,32 @@
   .stats-table th { color: var(--sub); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.14em; }
   .rate-bar { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 5px; }
   .rate-bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* ===== 記録タブのグラフ(色は暗い背景で検証済みの青の段階) ===== */
+  .viz { --stage-1: #1b64be; --stage-2: #338ced; --stage-3: #84b9f3; --stage-ink: #0b1020; --bar: #338ced; }
+  .stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat-tile { border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; background: rgba(255, 255, 255, 0.035); }
+  .stat-tile .label { color: var(--sub); font-size: 0.72rem; }
+  .stat-tile .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+  .stat-tile .value small { font-size: 0.8rem; color: var(--sub); font-weight: 600; margin-left: 2px; }
+  .viz-legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--sub); font-size: 0.76rem; margin-bottom: 12px; }
+  .viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .stage-row + .stage-row { margin-top: 14px; }
+  .stage-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.86rem; margin-bottom: 6px; }
+  .stage-head span:last-child { color: var(--sub); font-size: 0.78rem; }
+  .seg-bar { display: flex; gap: 2px; height: 28px; }
+  .seg { flex-basis: 0; min-width: 4px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; line-height: 28px; padding-left: 6px; overflow: hidden; white-space: nowrap; }
+  .seg-1 { background: var(--stage-1); color: #fff; }
+  .seg-2 { background: var(--stage-2); color: var(--stage-ink); }
+  .seg-3 { background: var(--stage-3); color: var(--stage-ink); }
+  .stage-table { color: var(--sub); font-size: 0.74rem; margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .forecast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .forecast-col { display: flex; flex-direction: column; align-items: center; }
+  .forecast-plot { height: 90px; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); }
+  .forecast-bar { width: 20px; background: var(--bar); border-radius: 4px 4px 0 0; }
+  .forecast-day { font-size: 0.72rem; color: var(--sub); margin-top: 6px; }
+  .forecast-count { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .viz-empty { color: var(--sub); font-size: 0.86rem; }
   .study-plan { text-align: center; }
   .study-plan .plan-main { font-size: 1.05rem; font-weight: 800; color: #c4b5fd; }
   .study-plan .plan-sub { margin-top: 7px; color: var(--sub); font-size: 0.82rem; line-height: 1.6; }
@@ -355,9 +395,18 @@
   .search-item .custom-text mark { background: rgba(139, 92, 246, 0.38); color: var(--text); border-radius: 3px; padding: 0 1px; }
   .search-tag { flex: none; font-size: 0.68rem; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
   .search-tag.partial { color: var(--accent2); border-color: rgba(34, 211, 238, 0.4); }
+  .search-tag.edited { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); }
   .search-item button { min-height: 34px; padding: 5px 9px; font-size: 0.86rem; flex: none; }
+  .search-item .custom-text small.note-line { color: #fde68a; }
+  .search-item .custom-text small.example-line { color: #67e8f9; margin-top: 2px; }
   .speak-btn { min-height: 38px; padding: 8px 14px; font-size: 0.84rem; }
   .word-example { color: #67e8f9; font-size: 0.88rem; line-height: 1.55; max-height: 80px; overflow-y: auto; }
+  .word-example-ja { color: var(--sub); font-size: 0.8rem; line-height: 1.5; margin-top: -8px; }
+  /* 穴埋め問題 */
+  .cloze-blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--accent2); color: transparent; }
+  .cloze-answer { color: var(--accent2); }
+  .cloze-ja { margin-top: 10px; color: var(--sub); font-size: 0.9rem; font-weight: 600; text-shadow: none; }
+  .quiz-example { text-align: center; margin-top: 12px; }
 
   .back-link {
     display: inline-flex; align-items: center; gap: 4px;
@@ -394,6 +443,12 @@
   @media (max-width: 400px) {
     .btn-grid { grid-template-columns: repeat(2, 1fr); }
   }
+  /* 辞書の検索結果: 狭い画面では、タグとボタンを2行目に回して語と意味を読みやすくする */
+  @media (max-width: 520px) {
+    #searchResults .search-item { flex-wrap: wrap; }
+    #searchResults .search-item .custom-text { flex-basis: 100%; }
+    #searchResults .search-item [data-search-edit] { margin-left: auto; }
+  }
 </style>
 </head>
 <body>
@@ -420,9 +475,13 @@
       <div class="panel">
         <h2>Mode / 学習モード</h2>
         <div class="btn-grid" id="modeButtons">
+          <button data-mode="auto"><span class="flag">🪜</span>おまかせ（段階的）</button>
           <button data-mode="flashcard"><span class="flag">🃏</span>フラッシュカード</button>
           <button data-mode="quiz"><span class="flag">📝</span>4択クイズ</button>
           <button data-mode="typing"><span class="flag">⌨️</span>タイピング</button>
+          <button data-mode="listening"><span class="flag">🎧</span>聞き取り</button>
+          <button data-mode="dictation"><span class="flag">✍️</span>書き取り</button>
+          <button data-mode="cloze"><span class="flag">🧩</span>穴埋め（例文）</button>
         </div>
         <div class="sub-label">出題の向き</div>
         <div class="btn-grid" id="directionButtons">
@@ -471,6 +530,7 @@
       <div class="panel">
         <h2>Search / 単語検索・逆引き</h2>
         <div class="personal-note">単語から意味を調べたり、日本語の意味から単語を逆引きできます。逆引きは語の一部が合っていればヒットし、「ゆっくり 歩く」のように区切って探せます。頻出10,000語・イディオム・自分の単語すべてが対象です。</div>
+        <div class="personal-note">単語の例文と日本語訳は <a href="https://tatoeba.org" target="_blank" rel="noopener" style="color: var(--accent2);">Tatoeba</a>（CC BY 2.0 FR）のものを使っています。</div>
         <div class="search-form">
           <select id="searchLangSelect" aria-label="検索する言語"></select>
           <input id="searchInput" type="search" placeholder="単語 または 日本語の意味（例: apple / りんご）" autocomplete="off">
@@ -502,7 +562,24 @@
     </div>
 
     <!-- 記録タブ -->
-    <div class="tab-panel hidden" data-tab="stats">
+    <div class="tab-panel hidden viz" data-tab="stats">
+      <div class="panel">
+        <h2>Streak / 学習の習慣</h2>
+        <div class="stat-tiles" id="streakTiles"></div>
+      </div>
+      <div class="panel">
+        <h2>Progress / 覚え具合</h2>
+        <div class="personal-note">学習した語を、次の復習までの間隔で3段階に分けています（学習中：7日未満・定着：7〜29日・習熟：30日以上）。</div>
+        <div class="viz-legend">
+          <span><i class="seg-1"></i>学習中</span><span><i class="seg-2"></i>定着</span><span><i class="seg-3"></i>習熟</span>
+        </div>
+        <div id="stageBars"></div>
+      </div>
+      <div class="panel">
+        <h2>Upcoming / 今後7日間の復習</h2>
+        <div class="personal-note">全言語の合計です。今日の分には、期限を過ぎた語も含みます。</div>
+        <div class="forecast" id="forecastChart"></div>
+      </div>
       <div class="panel">
         <h2>Stats / 学習記録</h2>
         <table class="stats-table" id="statsTable"></table>
@@ -527,6 +604,7 @@
     </div>
     <div class="controls" style="margin-top: -4px; margin-bottom: 12px;">
       <button id="speakBtn" class="speak-btn">🔊 発音を聞く</button>
+      <button id="noteBtn" class="speak-btn" disabled>📝 メモ</button>
     </div>
 
     <!-- フラッシュカード -->
@@ -543,14 +621,17 @@
             <div class="card-face back">
               <div class="meaning" id="cardMeaning"></div>
               <div class="word-example hidden" id="cardExample"></div>
+              <div class="word-example-ja hidden" id="cardExampleJa"></div>
+              <div class="word-note hidden" id="cardNote"></div>
               <div class="hint">スワイプ、またはボタンで判定</div>
             </div>
           </div>
         </div>
       </div>
-      <div class="controls">
-        <button id="dontKnowBtn" style="min-width: 130px;">まだ ✕</button>
-        <button id="knowBtn" class="primary" style="min-width: 130px;">覚えた ○</button>
+      <div class="controls judge-btns">
+        <button id="dontKnowBtn">まだ ✕</button>
+        <button id="hardBtn">あいまい △</button>
+        <button id="knowBtn" class="primary">覚えた ○</button>
       </div>
     </div>
 
@@ -558,6 +639,8 @@
     <div id="quizView" class="hidden">
       <div class="quiz-word" id="quizWord"></div>
       <div class="choices" id="quizChoices"></div>
+      <div class="quiz-example hidden" id="quizExample"></div>
+      <div class="word-note quiz-note hidden" id="quizNote"></div>
       <div class="controls">
         <button id="quizNextBtn" class="primary hidden">次へ →</button>
       </div>
@@ -598,6 +681,7 @@
         <div class="result-msg" id="resultMsg"></div>
         <div class="result-sub" id="resultDetail"></div>
         <div class="result-sub" id="resultReview"></div>
+        <div class="missed-list hidden" id="resultMissed"></div>
         <div class="controls">
           <button class="primary" id="retryBtn">もう一度</button>
           <button id="homeBtn">ホームへ</button>
@@ -608,20 +692,31 @@
 </div>
 
 <script src="words.js"></script>
+<script src="fixes.js"></script>
 <script src="idioms.js"></script>
 <script>
 // 単語データは words.js(自動生成・頻度順)で定義される
 
-const MODE_NAMES = { flashcard: "フラッシュカード", quiz: "4択クイズ", typing: "タイピング" };
+const MODE_NAMES = { auto: "おまかせ", flashcard: "フラッシュカード", quiz: "4択クイズ", typing: "タイピング", listening: "聞き取り", dictation: "書き取り", cloze: "穴埋め" };
+// 出題形式ごとに使う画面(聞き取り・穴埋めは4択、書き取りはタイピングの画面を使う)
+const VIEW_OF_MODE = { flashcard: "flashcardView", quiz: "quizView", listening: "quizView", cloze: "quizView", typing: "typingView", dictation: "typingView" };
 const LANG_FLAGS = { en: "🇺🇸", es: "🇪🇸", fr: "🇫🇷", de: "🇩🇪", it: "🇮🇹" };
 const SESSION_SIZE = 10; // 既定値。個人設定で変更可能
 const RECOMMENDED_NEW_PER_DAY = 10;
 const WEAK_LAPSES = 2;  // これ以上まちがえた語を「苦手」とみなす
+const WEAK_GRADUATE_DAYS = 7;  // 復習間隔がこの日数以上になった苦手語は「卒業」とみなす
 const DAY_MS = 24 * 60 * 60 * 1000;
 const STORAGE_KEY = "vocabAppStats";
 const CARD_STORAGE_KEY = "vocabAppCards";
 const CUSTOM_WORDS_KEY = "vocabAppCustomWords";
 const PROFILE_KEY = "vocabAppProfile";
+const NOTES_KEY = "vocabAppNotes";        // 語ごとのメモと意味の修正 { "en:word": { note, meaning } }
+const ACTIVITY_KEY = "vocabAppActivity";  // 日ごとの回答数 { "2026-12-11": 12 }
+// 語ごとの間隔の伸び率。まちがえやすい語ほど小さく、即答できる語ほど大きくする。
+const EASE_DEFAULT = 2.5;
+const EASE_MIN = 1.3;
+const EASE_MAX = 3.0;
+const LONG_PAUSE_MS = 60000;  // これより長い回答時間は中断とみなし、評価に使わない
 const LANG_SPEECH = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", it: "it-IT" };
 // 頻度順のレベル区分(start以上end未満のインデックス)
 const LEVELS = [
@@ -630,7 +725,8 @@ const LEVELS = [
   { name: "上級", start: 3000, end: 6000 },
   { name: "最上級", start: 6000, end: 10000 },
   { name: "イディオム", idioms: true },
-  { name: "苦手", weak: true }
+  { name: "苦手", weak: true },
+  { name: "今日の復習", review: true }
 ];
 // 出題の向き。タイピングは日本語の採点ができないため常に toWord で出題する。
 const DIRECTIONS = { toMeaning: "単語 → 意味", toWord: "意味 → 単語" };
@@ -653,18 +749,59 @@ function allEntries(lang) {
   const personal = custom.map(item => [item.word, item.meaning, item.example || "", true, item.kind === "idiom" ? "idiom" : "word"]);
   const words = ((WORDS[lang] && WORDS[lang].list) || []).map(([word, meaning]) => [word, meaning, "", false, "word"]);
   const idioms = (BUILTIN_IDIOMS[lang] || []).map(([word, meaning, example]) => [word, meaning, example || "", false, "idiom"]);
-  return personal.concat(words, idioms);
+  return applyMeaningOverrides(lang, personal.concat(words, idioms));
+}
+// ===== 例文(Tatoeba)=====
+// examples/<言語>.json を言語ごとに必要になったとき読み込む。{ 単語: [例文, 日本語訳] }
+// 読み込めない環境(ファイルを直接開いたときなど)では例文なしで動く。
+const examplesData = {};
+const examplesLoading = {};
+function loadExamples(lang) {
+  if (!examplesLoading[lang]) {
+    examplesLoading[lang] = fetch(`examples/${lang}.json`)
+      .then(res => res.ok ? res.json() : {})
+      .catch(() => ({}))
+      .then(data => { examplesData[lang] = data; return data; });
+  }
+  return examplesLoading[lang];
+}
+// [例文, 日本語訳] または null
+function exampleFor(lang, word) {
+  const data = examplesData[lang];
+  return (data && (data[word] || data[word.toLowerCase()])) || null;
+}
+// 学習記録のある語を集める。自分の単語と標準データに同じ語があるときは1つにまとめる。
+function trackedEntries(lang, cards) {
+  const seen = new Set();
+  const items = [];
+  for (const entry of allEntries(lang)) {
+    const key = cardKey(lang, entry[0]);
+    if (!cards[key] || seen.has(key)) continue;
+    seen.add(key);
+    items.push({ entry, card: cards[key] });
+  }
+  return items;
+}
+// まちがえた回数が多く、まだ定着していない語を「苦手」とする
+function isWeak(card) {
+  return card.lapses >= WEAK_LAPSES && card.intervalDays < WEAK_GRADUATE_DAYS;
 }
 function currentPool() {
   const custom = loadCustomWords()[selectedLang] || [];
   const level = LEVELS[selectedLevel];
   if (level.weak) {
-    // レベルをまたいで、まちがえた回数の多い語から集める
-    const cards = loadCards();
-    return allEntries(selectedLang)
-      .map(entry => ({ entry, card: cards[cardKey(selectedLang, entry[0])] }))
-      .filter(item => item.card && item.card.lapses >= WEAK_LAPSES)
+    // レベルをまたいで、まちがえた回数の多い語から集める(定着した語は卒業)
+    return trackedEntries(selectedLang, loadCards())
+      .filter(item => isWeak(item.card))
       .sort((a, b) => b.card.lapses - a.card.lapses)
+      .map(item => item.entry);
+  }
+  if (level.review) {
+    // レベルをまたいで、復習期限が来た語を期限の古い順に集める
+    const now = Date.now();
+    return trackedEntries(selectedLang, loadCards())
+      .filter(item => item.card.dueAt <= now)
+      .sort((a, b) => a.card.dueAt - b.card.dueAt)
       .map(item => item.entry);
   }
   if (level.idioms) {
@@ -673,13 +810,13 @@ function currentPool() {
     const personal = custom
       .filter(item => item.kind === "idiom")
       .map(item => [item.word, item.meaning, item.example || "", true, "idiom"]);
-    return standard.concat(personal);
+    return applyMeaningOverrides(selectedLang, standard.concat(personal));
   }
   const base = WORDS[selectedLang].list.slice(level.start, level.end);
   const personal = custom
     .filter(item => item.kind !== "idiom")
     .map(item => [item.word, item.meaning, item.example || "", true, "word"]);
-  return base.concat(personal);
+  return applyMeaningOverrides(selectedLang, base.concat(personal));
 }
 
 function loadProfile() {
@@ -701,6 +838,47 @@ function loadCustomWords() {
 }
 function saveCustomWords(words) {
   localStorage.setItem(CUSTOM_WORDS_KEY, JSON.stringify(words));
+}
+// ===== 語ごとのメモ・意味の修正 =====
+function loadNotes() {
+  try {
+    const data = JSON.parse(localStorage.getItem(NOTES_KEY));
+    return data && typeof data === "object" ? data : {};
+  } catch { return {}; }
+}
+function wordNote(lang, word) {
+  return (loadNotes()[cardKey(lang, word)] || {}).note || "";
+}
+// field: note(メモ) / meaning(意味の修正)。空にすると削除する。
+function updateWordNote(lang, word, field, value) {
+  const notes = loadNotes();
+  const key = cardKey(lang, word);
+  const item = { ...(notes[key] || {}) };
+  if (value) item[field] = value;
+  else delete item[field];
+  if (Object.keys(item).length) notes[key] = item;
+  else delete notes[key];
+  localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+}
+function editNote(lang, word) {
+  const value = prompt(`「${word}」のメモ(語呂合わせ・自分の例文など。空欄で削除)`, wordNote(lang, word));
+  if (value === null) return false;
+  updateWordNote(lang, word, "note", value.trim());
+  return true;
+}
+function editMeaning(lang, word, currentMeaning) {
+  const value = prompt(`「${word}」の意味を修正(空欄で元の意味に戻す)`, currentMeaning);
+  if (value === null) return false;
+  updateWordNote(lang, word, "meaning", value.trim());
+  return true;
+}
+// 辞書タブで直した意味を出題候補に反映する(entry: [word, meaning, ...])
+function applyMeaningOverrides(lang, entries) {
+  const notes = loadNotes();
+  return entries.map(entry => {
+    const meaning = (notes[cardKey(lang, entry[0])] || {}).meaning;
+    return meaning ? [entry[0], meaning, ...entry.slice(2)] : entry;
+  });
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -781,7 +959,14 @@ function searchIndex(lang) {
   }
   const custom = (loadCustomWords()[lang] || [])
     .map(item => searchEntry(item.word, item.meaning, item.example, item.kind === "idiom" ? "idiom" : "word", true, null));
-  return custom.concat(searchIndexCache[lang]);
+  // 意味の修正とメモを反映する(該当する語だけ作り直す)
+  const notes = loadNotes();
+  return custom.concat(searchIndexCache[lang]).map(entry => {
+    const saved = notes[cardKey(lang, entry.word)];
+    if (!saved) return entry;
+    const meaning = saved.meaning || entry.meaning;
+    return { ...entry, meaning, nMeaning: normalizeSearch(meaning), edited: Boolean(saved.meaning), note: saved.note || "" };
+  });
 }
 // 一致度: 0=完全一致 1=前方一致 2=区切りの直後 3=部分一致 / -1=不一致
 function matchScore(haystack, query) {
@@ -895,6 +1080,12 @@ function runSearch() {
   const input = document.getElementById("searchInput");
   if (!input) return;
   const lang = document.getElementById("searchLangSelect").value;
+  // 例文がまだなら読み込み、読み込めたら同じ言語のまま検索し直す
+  if (!examplesData[lang]) {
+    loadExamples(lang).then(() => {
+      if (document.getElementById("searchLangSelect").value === lang) runSearch();
+    });
+  }
   const summaryEl = document.getElementById("searchSummary");
   const resultsEl = document.getElementById("searchResults");
   const raw = input.value.trim();
@@ -936,18 +1127,32 @@ function runSearch() {
       : `${label}: ${searchHits.length}件${more}`;
   resultsEl.innerHTML = shown.map((hit, index) => {
     const e = hit.entry;
+    const tatoeba = e.example ? null : exampleFor(lang, e.word);
     const wordHTML = direction === "word" ? highlightTerms(e.word, e.nWord, hit.terms) : escapeHTML(e.word);
     const meaningHTML = direction === "meaning" ? highlightTerms(e.meaning, e.nMeaning, hit.terms) : escapeHTML(e.meaning);
     return `<div class="search-item"><div class="custom-text">` +
       `<strong>${e.kind === "idiom" ? "🔗 " : ""}${wordHTML}</strong>` +
-      `<small>${meaningHTML}${e.example ? ` · ${escapeHTML(e.example)}` : ""}</small></div>` +
+      `<small>${meaningHTML}${e.example ? ` · ${escapeHTML(e.example)}` : ""}</small>` +
+      (tatoeba ? `<small class="example-line">${escapeHTML(tatoeba[0])}<br>${escapeHTML(tatoeba[1])}</small>` : "") +
+      (e.note ? `<small class="note-line">📝 ${escapeHTML(e.note)}</small>` : "") + `</div>` +
       (hit.score >= 4 ? `<span class="search-tag partial">部分一致</span>` : "") +
+      (e.edited ? `<span class="search-tag edited">修正済み</span>` : "") +
       `<span class="search-tag">${escapeHTML(searchTagLabel(e))}</span>` +
+      `<button data-search-edit="${index}" aria-label="意味を修正">✏️</button>` +
+      `<button data-search-note="${index}" aria-label="メモ">📝</button>` +
       `<button data-search-speak="${index}" aria-label="発音を聞く">🔊</button></div>`;
   }).join("");
   resultsEl.querySelectorAll("[data-search-speak]").forEach(btn => btn.addEventListener("click", () => {
     const hit = shown[Number(btn.dataset.searchSpeak)];
     if (hit) speakText(hit.entry.word, lang);
+  }));
+  resultsEl.querySelectorAll("[data-search-edit]").forEach(btn => btn.addEventListener("click", () => {
+    const hit = shown[Number(btn.dataset.searchEdit)];
+    if (hit && editMeaning(lang, hit.entry.word, hit.entry.meaning)) runSearch();
+  }));
+  resultsEl.querySelectorAll("[data-search-note]").forEach(btn => btn.addEventListener("click", () => {
+    const hit = shown[Number(btn.dataset.searchNote)];
+    if (hit && editNote(lang, hit.entry.word)) runSearch();
   }));
 }
 
@@ -955,6 +1160,7 @@ function runSearch() {
 const WORD_SIZES    = [[8, "2.6rem"], [12, "2.1rem"], [18, "1.7rem"], [Infinity, "1.35rem"]];
 const MEANING_SIZES = [[14, "1.4rem"], [26, "1.18rem"], [46, "1.04rem"], [70, "0.95rem"], [Infinity, "0.88rem"]];
 const QUIZ_SIZES    = [[10, "2.1rem"], [16, "1.7rem"], [24, "1.4rem"], [Infinity, "1.15rem"]];
+const CLOZE_SIZES   = [[30, "1.45rem"], [50, "1.25rem"], [Infinity, "1.1rem"]];
 const TYPING_SIZES  = [[14, "1.8rem"], [26, "1.4rem"], [46, "1.15rem"], [70, "1rem"], [Infinity, "0.9rem"]];
 function fitFont(el, text, steps) {
   for (const [max, size] of steps) {
@@ -989,7 +1195,24 @@ function reviewedNewWordsToday(lang) {
   const start = startOfToday();
   return Object.values(loadCards()).filter(c => c.lang === lang && c.firstSeenAt >= start).length;
 }
-function recordReview(word, correct) {
+// 回答時間の目安(ミリ秒)。綴りを書く形式は語の長さに応じて延ばす。
+function answerTimeLimits(mode, word) {
+  if (mode === "typing" || mode === "dictation") return { fast: 2500 + 250 * word.length, slow: 7000 + 700 * word.length };
+  if (mode === "listening") return { fast: 4000, slow: 10000 };
+  if (mode === "quiz") return { fast: 3000, slow: 9000 };
+  if (mode === "cloze") return { fast: 4000, slow: 12000 };  // 例文を読む時間を見込む
+  return { fast: 2000, slow: 8000 };  // フラッシュカード: めくるまでの時間
+}
+// 評価: again=不正解 / hard=あいまい・時間がかかった / good=正解 / easy=即答
+// ms が null のとき(同じ回の再出題など)は時間で判断しない。
+function gradeAnswer(correct, hard, mode, word, ms) {
+  if (!correct) return "again";
+  if (hard) return "hard";
+  if (ms === null || ms > LONG_PAUSE_MS) return "good";
+  const { fast, slow } = answerTimeLimits(mode, word);
+  return ms > slow ? "hard" : ms < fast ? "easy" : "good";
+}
+function recordReview(word, grade, mode, answerMs) {
   const cards = loadCards();
   const key = cardKey(selectedLang, word);
   const previous = cards[key] || {
@@ -997,23 +1220,54 @@ function recordReview(word, correct) {
     repetitions: 0, lapses: 0, intervalDays: 0
   };
   const now = Date.now();
-  const card = { ...previous, lastReviewedAt: now, reviews: previous.reviews + 1 };
-  if (correct) {
-    // 1日 → 3日 → 以降は約2.5倍。間違い後は翌日から再スタートする。
-    const interval = previous.intervalDays <= 0 ? 1
-      : previous.intervalDays === 1 ? 3
-      : Math.min(180, Math.round(previous.intervalDays * 2.5));
+  const ease = previous.ease || EASE_DEFAULT;
+  const card = { ...previous, lastReviewedAt: now, reviews: previous.reviews + 1, lastAnswerMs: answerMs };
+  if (grade !== "again") {
+    const prev = previous.intervalDays;
+    let interval;
+    if (prev <= 0) interval = 1;
+    // あいまいのときは約1.2倍(最低でも1日延ばす)にとどめ、早めに出し直す。
+    else if (grade === "hard") interval = Math.max(prev + 1, Math.round(prev * 1.2));
+    else {
+      // 1日 → 3日 → 以降は語ごとの伸び率(初期値2.5倍)。即答できた語と、自分で綴りを書けた語はさらに延ばす。
+      interval = prev === 1 ? 3 : Math.round(prev * ease);
+      if (grade === "easy") interval = Math.round(interval * 1.3);
+      if (mode === "typing" || mode === "dictation") interval = Math.round(interval * 1.2);
+    }
     card.repetitions = previous.repetitions + 1;
-    card.intervalDays = interval;
-    card.dueAt = now + interval * DAY_MS;
+    card.intervalDays = Math.min(180, interval);
+    card.dueAt = now + card.intervalDays * DAY_MS;
+    card.ease = grade === "hard" ? Math.max(EASE_MIN, ease - 0.15)
+      : grade === "easy" ? Math.min(EASE_MAX, ease + 0.1)
+      : ease;
   } else {
+    // 間違い後は翌日から再スタートし、この語の伸び率を下げる
     card.repetitions = 0;
     card.lapses = previous.lapses + 1;
     card.intervalDays = 0;
     card.dueAt = now;
+    card.ease = Math.max(EASE_MIN, ease - 0.2);
   }
   cards[key] = card;
   saveCards(cards);
+  logActivity();
+}
+// ===== 学習した日の記録(連続学習日数の計算に使う)=====
+function dateKey(time = Date.now()) {
+  const d = new Date(time);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function loadActivity() {
+  try {
+    const data = JSON.parse(localStorage.getItem(ACTIVITY_KEY));
+    return data && typeof data === "object" ? data : {};
+  } catch { return {}; }
+}
+function logActivity() {
+  const activity = loadActivity();
+  const today = dateKey();
+  activity[today] = (activity[today] || 0) + 1;
+  localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activity));
 }
 function currentProgress(word, cards) {
   return (cards || loadCards())[cardKey(selectedLang, word)];
@@ -1026,13 +1280,21 @@ function renderStudyPlan() {
   }
   const now = Date.now();
   const savedCards = loadCards();
-  const cards = currentPool().map(([word]) => currentProgress(word, savedCards)).filter(Boolean);
-  const due = cards.filter(c => c.dueAt <= now).length;
-  const weak = cards.filter(c => c.lapses >= WEAK_LAPSES).length;
+  // 復習数と苦手語数はレベルをまたいで数える
+  const tracked = trackedEntries(selectedLang, savedCards).map(item => item.card);
+  const due = tracked.filter(c => c.dueAt <= now).length;
+  const weak = tracked.filter(isWeak).length;
+  const level = LEVELS[selectedLevel];
+  const levelDue = level.review ? due
+    : currentPool().map(([word]) => currentProgress(word, savedCards)).filter(c => c && c.dueAt <= now).length;
   const newLeft = Math.max(0, RECOMMENDED_NEW_PER_DAY - reviewedNewWordsToday(selectedLang));
   const goal = getSessionSize();
+  const dueNote = level.review
+    ? `1回${goal}語ずつ、期限の古い語から出題します。`
+    : `レベルで「今日の復習」を選ぶと、全レベルからまとめて出題します。` +
+      `${levelDue ? `選択中のレベルでは復習${levelDue}語を優先します` : "選択中のレベルに復習はありません"}（1回${goal}語・新規の目安：あと${newLeft}語）。`;
   el.innerHTML = due
-    ? `<div class="plan-main">今日の復習：${due}語</div><div class="plan-sub">1回${goal}語。復習語を優先します（新規の目安：あと${newLeft}語）。</div>`
+    ? `<div class="plan-main">今日の復習：${due}語（全レベル）</div><div class="plan-sub">${dueNote}</div>`
     : `<div class="plan-main">復習待ちの単語はありません</div><div class="plan-sub">1回${goal}語。未習語から続けて学べます${weak ? ` ・ 苦手語 ${weak}語` : ""}</div>`;
 }
 function saveResult(lang, correct, total) {
@@ -1059,10 +1321,84 @@ function renderStats() {
   table.innerHTML = rows.length
     ? `<tr><th>言語</th><th>回数</th><th>正解</th><th>正答率</th></tr>` + rows.join("")
     : `<tr><td style="color: var(--sub);">まだ記録がありません</td></tr>`;
+  renderProgress();
+}
+
+// ===== 記録タブ: 学習の習慣・覚え具合・今後の復習 =====
+const STAGE_NAMES = ["学習中", "定着", "習熟"];
+function stageIndex(card) {
+  return card.intervalDays < 7 ? 0 : card.intervalDays < 30 ? 1 : 2;
+}
+function renderProgress() {
+  const cards = loadCards();
+  const activity = loadActivity();
+  // 学習した日: 回答の記録に加え、以前からの記録(初めて学んだ日・最後に復習した日)も使う
+  const days = new Set(Object.keys(activity));
+  for (const card of Object.values(cards)) {
+    if (card.firstSeenAt) days.add(dateKey(card.firstSeenAt));
+    if (card.lastReviewedAt) days.add(dateKey(card.lastReviewedAt));
+  }
+  const cursor = new Date();
+  cursor.setHours(12, 0, 0, 0);
+  if (!days.has(dateKey(cursor))) cursor.setDate(cursor.getDate() - 1);  // 今日がまだなら昨日から数える
+  let streak = 0;
+  while (days.has(dateKey(cursor))) { streak++; cursor.setDate(cursor.getDate() - 1); }
+  let recent = 0;
+  for (let i = 0; i < 30; i++) {
+    const d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() - i);
+    if (days.has(dateKey(d))) recent++;
+  }
+  const tile = (label, value, unit) =>
+    `<div class="stat-tile"><div class="label">${label}</div><div class="value">${value.toLocaleString()}<small>${unit}</small></div></div>`;
+  document.getElementById("streakTiles").innerHTML =
+    tile("連続学習", streak, "日") + tile("今日の回答", activity[dateKey()] || 0, "問") + tile("30日で学習", recent, "日");
+
+  // 覚え具合: 言語ごとに、学習した語を3段階に分けた割合
+  const rows = Object.keys(WORDS).map(lang => {
+    const counts = [0, 0, 0];
+    for (const { card } of trackedEntries(lang, cards)) counts[stageIndex(card)]++;
+    const learned = counts[0] + counts[1] + counts[2];
+    const total = new Set(allEntries(lang).map(entry => cardKey(lang, entry[0]))).size;
+    return { lang, counts, learned, total };
+  }).filter(row => row.learned);
+  document.getElementById("stageBars").innerHTML = rows.length ? rows.map(({ lang, counts, learned, total }) => {
+    const share = n => Math.round(n / learned * 100);
+    const parts = counts.map((n, i) => ({ n, i })).filter(part => part.n);
+    const label = parts.map(({ n, i }) => `${STAGE_NAMES[i]} ${n}語(${share(n)}%)`).join("、");
+    return `<div class="stage-row">` +
+      `<div class="stage-head"><span>${LANG_FLAGS[lang] || ""} ${WORDS[lang].name}</span><span>学習済み ${learned.toLocaleString()} / ${total.toLocaleString()}語</span></div>` +
+      `<div class="seg-bar" role="img" aria-label="${WORDS[lang].name}: ${label}">` +
+      parts.map(({ n, i }) =>
+        // 幅が狭い部分には数字を入れない(下の一覧で読める)
+        `<div class="seg seg-${i + 1}" style="flex-grow:${n}" title="${STAGE_NAMES[i]} ${n}語(${share(n)}%)">${share(n) >= 15 ? `${share(n)}%` : ""}</div>`).join("") +
+      `</div>` +
+      `<div class="stage-table">${counts.map((n, i) => `${STAGE_NAMES[i]} ${n}`).join(" ・ ")}</div>` +
+      `</div>`;
+  }).join("") : `<div class="viz-empty">まだ学習した語はありません</div>`;
+
+  // 今後7日間の復習数(今日の分には期限切れの語も含める)
+  const start = startOfToday();
+  const forecast = new Array(7).fill(0);
+  for (const card of Object.values(cards)) {
+    if (!card.dueAt) continue;
+    const i = card.dueAt < start + DAY_MS ? 0 : Math.floor((card.dueAt - start) / DAY_MS);
+    if (i < 7) forecast[i]++;
+  }
+  const max = Math.max(...forecast);
+  const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+  document.getElementById("forecastChart").innerHTML = Object.keys(cards).length ? forecast.map((n, i) => {
+    const d = new Date(start + i * DAY_MS + DAY_MS / 2);
+    const day = i === 0 ? "今日" : i === 1 ? "明日" : WEEKDAYS[d.getDay()];
+    return `<div class="forecast-col" title="${d.getMonth() + 1}/${d.getDate()}(${WEEKDAYS[d.getDay()]}): ${n}語">` +
+      `<div class="forecast-plot">${n ? `<div class="forecast-bar" style="height:${Math.max(4, n / max * 100)}%"></div>` : ""}</div>` +
+      `<div class="forecast-day">${day}</div><div class="forecast-count">${n}</div></div>`;
+  }).join("") : `<div class="viz-empty" style="grid-column: 1 / -1;">まだ記録がありません</div>`;
 }
 
 // ===== 記録の書き出し・読み込み =====
-const BACKUP_KEYS = [STORAGE_KEY, CARD_STORAGE_KEY, CUSTOM_WORDS_KEY, PROFILE_KEY];
+const BACKUP_KEYS = [STORAGE_KEY, CARD_STORAGE_KEY, CUSTOM_WORDS_KEY, PROFILE_KEY, NOTES_KEY, ACTIVITY_KEY];
 function exportRecords() {
   const data = {};
   for (const key of BACKUP_KEYS) {
@@ -1095,7 +1431,7 @@ function importRecords(file) {
     if (!keys.length) { alert("取り込める記録が入っていません。"); return; }
     // 今の記録を消してしまう操作なので、確認を2回行う
     const when = payload.exportedAt ? new Date(payload.exportedAt).toLocaleString() : "日時不明";
-    if (!confirm(`${when} に書き出した記録を取り込みます。\n今の学習記録・自分の単語はすべて置き換わります。続けますか?`)) return;
+    if (!confirm(`${when} に書き出した記録を取り込みます。\n今の学習記録・自分の単語・メモはすべて置き換わります。続けますか?`)) return;
     if (!confirm("置き換えた記録は元に戻せません。本当に取り込みますか?")) return;
     for (const key of keys) localStorage.setItem(key, payload.data[key]);
     dailyGoalSelect.value = String(getSessionSize());
@@ -1140,6 +1476,7 @@ function switchTab(name) {
   document.querySelectorAll("[data-tab]").forEach(el => el.classList.toggle("hidden", el.dataset.tab !== currentTab));
   document.querySelectorAll("[data-tab-btn]").forEach(btn => btn.classList.toggle("selected", btn.dataset.tabBtn === currentTab));
   saveProfile({ ...loadProfile(), tab: currentTab });
+  if (currentTab === "stats") renderStats();  // 日付が変わっていても最新の状態で表示する
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-tab-btn]").forEach(btn => {
@@ -1151,6 +1488,7 @@ for (const key of Object.keys(WORDS)) {
   btn.innerHTML = `<span class="flag">${LANG_FLAGS[key] || "🌐"}</span>${WORDS[key].name}`;
   btn.addEventListener("click", () => {
     selectedLang = key;
+    loadExamples(key);  // 例文を先に読み込んでおく
     langButtonsEl.querySelectorAll("button").forEach(b => b.classList.toggle("selected", b === btn));
     document.getElementById("customLangSelect").value = key;
     document.getElementById("searchLangSelect").value = key;
@@ -1211,6 +1549,7 @@ LEVELS.forEach((lv, i) => {
   const btn = document.createElement("button");
   btn.textContent = lv.idioms ? `${lv.name}（標準データ）`
     : lv.weak ? `${lv.name}（まちがえた語）`
+    : lv.review ? `${lv.name}（全レベル）`
     : `${lv.name} ${lv.start + 1}〜${lv.end}位`;
   if (i === selectedLevel) btn.classList.add("selected");
   btn.addEventListener("click", () => {
@@ -1223,23 +1562,30 @@ LEVELS.forEach((lv, i) => {
 function updateStartBtn() {
   document.getElementById("startBtn").disabled = !(selectedLang && selectedMode);
 }
-// 出題の向き(タイピングは「意味 → 単語」で固定)
+// 出題の向き。綴りを答える形式(タイピング・書き取り)は「意味(音) → 単語」、聞き取りは「音 → 意味」で固定
 const directionButtonsEl = document.getElementById("directionButtons");
-function effectiveDirection() {
-  return selectedMode === "typing" ? "toWord" : selectedDirection;
+const FIXED_DIRECTION = { typing: "toWord", dictation: "toWord", listening: "toMeaning", cloze: "toWord" };
+const MODE_NOTES = {
+  auto: "新しい語はカード、1回覚えたら4択、定着してきたらタイピングで出題します。カードと4択は選んだ向きで出題します。",
+  typing: "タイピングは日本語の採点ができないため、「意味 → 単語」に固定されます。",
+  listening: "発音だけを聞いて、意味を4択から選びます。音声は「発音を聞く」で聞き直せます。",
+  dictation: "発音だけを聞いて、単語の綴りを入力します。音声は「発音を聞く」で聞き直せます。",
+  cloze: "例文の空欄に入る語を4択から選びます。例文がない語は、意味から単語を選ぶ問題になります。"
+};
+function effectiveDirection(mode = selectedMode) {
+  return FIXED_DIRECTION[mode] || selectedDirection;
 }
 function renderDirection() {
-  const locked = selectedMode === "typing";
+  const locked = Boolean(FIXED_DIRECTION[selectedMode]);
   const active = effectiveDirection();
   directionButtonsEl.querySelectorAll("[data-direction]").forEach(btn => {
     btn.disabled = locked;
     btn.classList.toggle("selected", btn.dataset.direction === active);
   });
-  document.getElementById("directionNote").textContent = locked
-    ? "タイピングは日本語の採点ができないため、「意味 → 単語」に固定されます。"
-    : active === "toWord"
+  document.getElementById("directionNote").textContent = MODE_NOTES[selectedMode] ||
+    (active === "toWord"
       ? "日本語の意味を見て、単語を思い出す練習です。"
-      : "単語を見て、意味を思い出す練習です。";
+      : "単語を見て、意味を思い出す練習です。");
 }
 directionButtonsEl.querySelectorAll("[data-direction]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -1304,9 +1650,10 @@ document.getElementById("importFile").addEventListener("change", (e) => {
 });
 document.getElementById("startBtn").addEventListener("click", startSession);
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (confirm("学習記録をすべて削除します。よろしいですか?")) {
+  if (confirm("学習記録をすべて削除します。よろしいですか?(自分の単語・メモ・意味の修正は残ります)")) {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(CARD_STORAGE_KEY);
+    localStorage.removeItem(ACTIVITY_KEY);
     renderStats();
     renderStudyPlan();
   }
@@ -1347,14 +1694,39 @@ function selectSessionWords() {
   selected.push(...newWords.filter(item => !item.isCustom).slice(0, remainingSlots));
   // 復習も新規も残っていないときは、次に期限が来る語を自主練習として出す。
   selected.push(...upcoming.slice(0, sessionSize - selected.length));
-  return shuffle(selected).map(item => ({ ...item, isRetry: false, retryCount: 0 }));
+  return shuffle(selected).map(item => {
+    // 例文: イディオム・自分の単語に付けた例文を優先し、なければ Tatoeba の例文を使う
+    const tatoeba = item.example ? null : exampleFor(selectedLang, item.word);
+    return {
+      ...item,
+      example: item.example || (tatoeba ? tatoeba[0] : ""),
+      exampleJa: tatoeba ? tatoeba[1] : "",
+      mode: selectedMode === "auto" ? autoMode(item.progress) : selectedMode,
+      isRetry: false,
+      retryCount: 0
+    };
+  });
 }
-function startSession() {
+// おまかせ: 覚え具合に合わせて「見て分かる → 選べる → 自分で書ける」の順に難しくする
+function autoMode(progress) {
+  const reps = progress ? progress.repetitions : 0;
+  return reps === 0 ? "flashcard" : reps === 1 ? "quiz" : "typing";
+}
+async function startSession() {
+  await loadExamples(selectedLang);  // 例文の読み込みを待ってから出題を作る(読み込めなくても続行)
   const words = selectSessionWords();
   if (!words.length) {
-    alert(LEVELS[selectedLevel].weak
-      ? `苦手な語はまだありません。${WEAK_LAPSES}回以上まちがえた語がここに集まります。`
-      : "このレベルには出題できる語がありません。ほかのレベルを選んでください。");
+    const level = LEVELS[selectedLevel];
+    alert(level.weak
+      ? `苦手な語はありません。${WEAK_LAPSES}回以上まちがえて、まだ定着していない語がここに集まります(続けて正解して復習の間隔が${WEAK_GRADUATE_DAYS}日以上になると卒業します)。`
+      : level.review
+        ? "今日の復習はありません。ほかのレベルで新しい語を学べます。"
+        : "このレベルには出題できる語がありません。ほかのレベルを選んでください。");
+    return;
+  }
+  if (words.some(item => item.mode === "listening" || item.mode === "dictation") &&
+      (typeof speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance === "undefined")) {
+    alert("この端末では読み上げが使えないため、聞き取り・書き取りは利用できません。");
     return;
   }
   session = {
@@ -1370,7 +1742,6 @@ function startSession() {
   study.classList.remove("hidden");
   replayAnim(study, "screen");
   ["flashcardView", "quizView", "typingView", "resultView"].forEach(hide);
-  show(selectedMode + "View");
   nextQuestion();
 }
 function updateStatus() {
@@ -1379,16 +1750,26 @@ function updateStatus() {
   document.getElementById("progressLabel").textContent =
     isRetry
       ? `${WORDS[selectedLang].name} / 苦手語の再確認`
-      : `${WORDS[selectedLang].name} ${LEVELS[selectedLevel].name} / ${MODE_NAMES[selectedMode]}  ${session.attempted + 1} / ${session.initialTotal}問目`;
+      : `${WORDS[selectedLang].name} ${LEVELS[selectedLevel].name} / ${selectedMode === "auto" ? `おまかせ・${MODE_NAMES[item.mode]}` : MODE_NAMES[selectedMode]}  ${session.attempted + 1} / ${session.initialTotal}問目`;
   document.getElementById("scoreLabel").textContent = session.attempted
     ? `正解 ${session.correct}/${session.attempted}`
     : "正解 0";
   document.getElementById("progressFill").style.width =
     `${Math.min(session.attempted / session.initialTotal, 1) * 100}%`;
 }
-function advance(wasCorrect) {
+// 回答時間の計測: 問題を出した時刻と、答えた(カードをめくった・選んだ・入力した)時刻
+let answerTimer = { start: 0, answeredAt: 0 };
+function markAnswered() {
+  if (!answerTimer.answeredAt) answerTimer.answeredAt = Date.now();
+  document.getElementById("noteBtn").disabled = false;
+}
+// hard: あいまい・惜しい(正解扱いで次の復習を早める)
+function advance(wasCorrect, hard = false) {
   const item = session.words[session.index];
-  recordReview(item.word, wasCorrect);
+  const ms = (answerTimer.answeredAt || Date.now()) - answerTimer.start;
+  // 同じ回の再出題は直前に答えを見ているので、回答時間では評価しない
+  const grade = gradeAnswer(wasCorrect, hard, item.mode, item.word, item.isRetry ? null : ms);
+  recordReview(item.word, grade, item.mode, ms);
   if (!item.isRetry) {
     session.attempted++;
     if (wasCorrect) session.correct++;
@@ -1411,10 +1792,37 @@ function advance(wasCorrect) {
 }
 function nextQuestion() {
   updateStatus();
-  const { word, meaning, example } = session.words[session.index];
-  if (selectedMode === "flashcard") renderFlashcard(word, meaning, example);
-  else if (selectedMode === "quiz") renderQuiz(word, meaning);
-  else renderTyping(word, meaning);
+  const item = session.words[session.index];
+  const view = VIEW_OF_MODE[item.mode];
+  ["flashcardView", "quizView", "typingView"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== view));
+  answerTimer = { start: Date.now(), answeredAt: 0 };
+  // メモの編集画面には語が表示されるため、答えるまでは押せないようにする
+  document.getElementById("noteBtn").disabled = true;
+  if (view === "flashcardView") renderFlashcard(item);
+  else if (view === "quizView") renderQuiz(item);  // 4択・聞き取り・穴埋め
+  else renderTyping(item);
+}
+// 結果画面:まちがえた語をその場で見直せるように並べる
+function renderMissedList() {
+  const el = document.getElementById("resultMissed");
+  const seen = new Set();
+  const items = session.words.filter(item => {
+    const key = cardKey(selectedLang, item.word);
+    if (!session.missed.has(key) || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  el.classList.toggle("hidden", !items.length);
+  el.innerHTML = items.map((item, index) => {
+    const note = wordNote(selectedLang, item.word);
+    return `<div class="search-item"><div class="custom-text"><strong>${escapeHTML(item.word)}</strong>` +
+      `<small>${escapeHTML(item.meaning)}${item.example ? ` · ${escapeHTML(item.example)}` : ""}</small>` +
+      (note ? `<small class="note-line">📝 ${escapeHTML(note)}</small>` : "") + `</div>` +
+      `<button data-missed-speak="${index}" aria-label="発音を聞く">🔊</button></div>`;
+  }).join("");
+  el.querySelectorAll("[data-missed-speak]").forEach(btn => {
+    btn.addEventListener("click", () => speakText(items[Number(btn.dataset.missedSpeak)].word));
+  });
 }
 function finishSession() {
   ["flashcardView", "quizView", "typingView"].forEach(hide);
@@ -1429,6 +1837,7 @@ function finishSession() {
   document.getElementById("resultReview").textContent = missed
     ? `苦手だった ${missed} 語は、次回の復習に優先表示されます。`
     : "次の復習は、記憶が薄れ始める頃に出題されます。";
+  renderMissedList();
   // 正答率リングのアニメーション
   const circumference = 2 * Math.PI * 65;
   const ring = document.getElementById("ringFg");
@@ -1546,20 +1955,41 @@ function speakCurrentWord() {
   if (item) speakText(item.word);
 }
 document.getElementById("speakBtn").addEventListener("click", speakCurrentWord);
-function renderFlashcard(word, meaning, example) {
-  cardEl.classList.remove("flipped", "fly-right", "fly-left");
+// メモを表示する(なければ隠す)
+function renderNote(id, word) {
+  const el = document.getElementById(id);
+  const note = wordNote(selectedLang, word);
+  el.textContent = note ? `📝 ${note}` : "";
+  el.classList.toggle("hidden", !note);
+}
+function noteHTML(word) {
+  const note = wordNote(selectedLang, word);
+  return note ? `<div class="word-note">📝 ${escapeHTML(note)}</div>` : "";
+}
+document.getElementById("noteBtn").addEventListener("click", () => {
+  const item = session.words[session.index];
+  if (!item || !editNote(selectedLang, item.word)) return;
+  renderNote("cardNote", item.word);
+  if (item.mode !== "flashcard") renderNote("quizNote", item.word);
+});
+function renderFlashcard({ word, meaning, example, exampleJa }) {
+  cardEl.classList.remove("flipped", "fly-right", "fly-left", "fly-up");
   cardEl.style.transform = "";
   cardEl.removeAttribute("data-lean");
   const wordEl = document.getElementById("cardWord");
   const meaningEl = document.getElementById("cardMeaning");
   const exampleEl = document.getElementById("cardExample");
-  const toWord = effectiveDirection() === "toWord";
+  const exampleJaEl = document.getElementById("cardExampleJa");
+  renderNote("cardNote", word);
+  const toWord = effectiveDirection("flashcard") === "toWord";
   const front = toWord ? meaning : word;
   const back = toWord ? word : meaning;
   wordEl.textContent = front;
   meaningEl.textContent = back;
   exampleEl.textContent = example || "";
   exampleEl.classList.toggle("hidden", !example);
+  exampleJaEl.textContent = exampleJa || "";
+  exampleJaEl.classList.toggle("hidden", !exampleJa);
   fitFont(wordEl, front, toWord ? MEANING_SIZES : WORD_SIZES);
   fitFont(meaningEl, back, toWord ? WORD_SIZES : MEANING_SIZES);
   document.getElementById("cardHint").textContent = toWord ? "タップして単語を表示" : "タップして意味を表示";
@@ -1572,15 +2002,21 @@ function renderFlashcard(word, meaning, example) {
     { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
   );
 }
+const FLY_CLASSES = ["fly-right", "fly-left", "fly-up"];
+function isFlying() {
+  return FLY_CLASSES.some(cls => cardEl.classList.contains(cls));
+}
+// dir: right=覚えた / left=まだ / up=あいまい(正解扱いで間隔を短めに)
 function swipeOut(dir) {
-  if (cardEl.classList.contains("fly-right") || cardEl.classList.contains("fly-left")) return;
-  cardEl.classList.add(dir === "right" ? "fly-right" : "fly-left");
-  setTimeout(() => advance(dir === "right"), 300);
+  if (isFlying()) return;
+  markAnswered();  // めくらずに判定したときは、ここまでを回答時間とする
+  cardEl.classList.add(`fly-${dir}`);
+  setTimeout(() => advance(dir !== "left", dir === "up"), 300);
 }
 // ポインタ操作(ドラッグ追従+閾値でスワイプ確定、僅かな移動はタップ=フリップ)
 let drag = null;
 cardEl.addEventListener("pointerdown", (e) => {
-  if (cardEl.classList.contains("fly-right") || cardEl.classList.contains("fly-left")) return;
+  if (isFlying()) return;
   drag = { x0: e.clientX, dx: 0 };
   cardEl.classList.add("dragging");
   cardEl.setPointerCapture(e.pointerId);
@@ -1602,30 +2038,116 @@ function endDrag() {
   if (dx > 80) { swipeOut("right"); return; }
   if (dx < -80) { swipeOut("left"); return; }
   cardEl.style.transform = "";
-  if (Math.abs(dx) < 8) cardEl.classList.toggle("flipped"); // タップ扱い
+  if (Math.abs(dx) < 8) {  // タップ扱い
+    cardEl.classList.toggle("flipped");
+    markAnswered();  // 最初にめくった時点までを、思い出すのにかかった時間とする
+  }
 }
 cardEl.addEventListener("pointerup", endDrag);
 cardEl.addEventListener("pointercancel", endDrag);
 document.getElementById("knowBtn").addEventListener("click", () => swipeOut("right"));
 document.getElementById("dontKnowBtn").addEventListener("click", () => swipeOut("left"));
+document.getElementById("hardBtn").addEventListener("click", () => swipeOut("up"));
 
 // ===== 4択クイズ =====
 // 苦手モードなど候補が少ないときは、同じ言語の頻出語から誤答を補う
 function quizChoicePool() {
   const pool = currentPool();
-  return pool.length >= 8 ? pool : pool.concat(WORDS[selectedLang].list.slice(0, 1000));
+  return pool.length >= 8 ? pool : pool.concat(applyMeaningOverrides(selectedLang, WORDS[selectedLang].list.slice(0, 1000)));
 }
-function renderQuiz(word, meaning) {
-  const toWord = effectiveDirection() === "toWord";
-  const question = toWord ? meaning : word;
+// 2つの綴りの違い(1文字の追加・削除・置換と、隣り合う2文字の入れ替えを1と数える)
+function editDistance(a, b) {
+  if (a === b) return 0;
+  let before = null;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (before && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], before[j - 2] + 1);
+    }
+    before = prev;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// 4択の誤答を選ぶ。綴りの近い語を2つまで混ぜ、残りはランダムにして消去法で当てにくくする。
+// 活用形(horse / horses、bueno / buena)や、意味の中で正解の語に触れている語は、正解と区別できないので除く。
+function pickDistractors({ word, meaning }, toWord) {
+  const target = normalize(word);
+  const isVariant = (w, m) => {
+    const other = normalize(w);
+    const shorter = Math.min(other.length, target.length), longer = Math.max(other.length, target.length);
+    let common = 0;
+    while (common < shorter && other[common] === target[common]) common++;
+    return (shorter >= 4 && common === shorter && longer - shorter <= 3)  // 語尾が付いただけ(walk / walked)
+      || (shorter >= 4 && common >= longer - 1)                           // 最後の1文字だけ違う(bueno / buena)
+      || (target.length >= 3 && m.toLowerCase().includes(target));        // 意味に「(makeの過去)」などと書かれている
+  };
+  const candidates = quizChoicePool().filter(([w, m]) => w !== word && m !== meaning && !isVariant(w, m));
+  const limit = Math.max(2, Math.floor(target.length / 3));
+  const near = candidates
+    .filter(([w]) => Math.abs(w.length - target.length) <= limit)
+    .map(entry => ({ entry, d: editDistance(normalize(entry[0]), target) }))
+    .filter(item => item.d <= limit)
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 6)
+    .map(item => item.entry);
+  const picked = [];
+  const labels = new Set([toWord ? word : meaning]);
+  const add = entry => {
+    const label = toWord ? entry[0] : entry[1];
+    if (picked.length < 3 && !labels.has(label)) { labels.add(label); picked.push(entry); }
+  };
+  shuffle(near).slice(0, 2).forEach(add);
+  for (const entry of shuffle(candidates)) {
+    if (picked.length >= 3) break;
+    add(entry);
+  }
+  return picked;
+}
+// 例文を「語の前・語・語の後」に分ける(大文字小文字を区別しない、語の途中には当てない)。見つからなければ null
+function splitAtWord(sentence, word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = new RegExp(`(^|[^\\p{L}\\p{M}])(${escaped})(?![\\p{L}\\p{M}])`, "iu").exec(sentence);
+  if (!match) return null;
+  const start = match.index + match[1].length;
+  return [sentence.slice(0, start), match[2], sentence.slice(start + match[2].length)];
+}
+// 穴埋めの問題文。filled のときは空欄に正解を入れて見せる。
+function clozeHTML([before, token, after], ja, filled) {
+  const middle = filled ? `<span class="cloze-answer">${escapeHTML(token)}</span>` : `<span class="cloze-blank"></span>`;
+  return escapeHTML(before) + middle + escapeHTML(after) + (ja ? `<div class="cloze-ja">${escapeHTML(ja)}</div>` : "");
+}
+// 答えた後に例文を見せる(穴埋めでは問題文が例文なので出さない)
+function renderQuizExample({ example, exampleJa }) {
+  const el = document.getElementById("quizExample");
+  el.innerHTML = example
+    ? `<div class="word-example">${escapeHTML(example)}</div>` + (exampleJa ? `<div class="word-example-ja" style="margin-top:2px">${escapeHTML(exampleJa)}</div>` : "")
+    : "";
+  el.classList.toggle("hidden", !example);
+}
+function renderQuiz(item) {
+  const { word, meaning, mode } = item;
+  const listening = mode === "listening";
+  // 穴埋め: 例文に語がそのまま含まれるときだけ。含まれなければ「意味 → 単語」の4択にする
+  const cloze = mode === "cloze" && item.example ? splitAtWord(item.example, word) : null;
+  const toWord = effectiveDirection(mode) === "toWord";
+  const question = listening ? "🎧 聞こえた語の意味は?" : toWord ? meaning : word;
   const answer = toWord ? word : meaning;
   const quizWord = document.getElementById("quizWord");
-  quizWord.textContent = question;
-  fitFont(quizWord, question, QUIZ_SIZES);
+  if (cloze) {
+    quizWord.innerHTML = clozeHTML(cloze, item.exampleJa, false);
+    fitFont(quizWord, item.example, CLOZE_SIZES);
+  } else {
+    quizWord.textContent = question;
+    fitFont(quizWord, question, QUIZ_SIZES);
+  }
   replayAnim(quizWord, "pop");
   hide("quizNextBtn");
-  const others = shuffle(quizChoicePool().filter(([w, m]) => w !== word && m !== meaning)).slice(0, 3);
-  const choices = shuffle([[word, meaning], ...others]);
+  hide("quizNote");
+  hide("quizExample");
+  const choices = shuffle([[word, meaning], ...pickDistractors(item, toWord)]);
   const container = document.getElementById("quizChoices");
   container.innerHTML = "";
   choices.forEach(([w, m]) => {
@@ -1633,17 +2155,26 @@ function renderQuiz(word, meaning) {
     const btn = document.createElement("button");
     btn.textContent = label;
     btn.addEventListener("click", () => {
+      markAnswered();
       const isCorrect = label === answer;
       container.querySelectorAll("button").forEach(b => {
         b.disabled = true;
         if (b.textContent === answer) b.classList.add("correct");
         else if (b === btn && !isCorrect) b.classList.add("wrong");
       });
+      if (listening) {  // 答えたら語を見せる
+        quizWord.textContent = word;
+        fitFont(quizWord, word, QUIZ_SIZES);
+      }
+      if (cloze) quizWord.innerHTML = clozeHTML(cloze, item.exampleJa, true);  // 空欄に正解を入れる
+      else renderQuizExample(item);
+      renderNote("quizNote", word);
       show("quizNextBtn");
       document.getElementById("quizNextBtn").dataset.result = isCorrect ? "1" : "0";
     });
     container.appendChild(btn);
   });
+  if (listening) speakText(word);
 }
 document.getElementById("quizNextBtn").addEventListener("click", (e) => {
   advance(e.target.dataset.result === "1");
@@ -1653,10 +2184,61 @@ document.getElementById("quizNextBtn").addEventListener("click", (e) => {
 function normalize(s) {
   return s.trim().toLowerCase().normalize("NFC");
 }
-function renderTyping(word, meaning) {
+// アクセント記号を外す(é → e、ß → ss)
+function stripAccents(s) {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+}
+// 単語リスト・イディオムに載っている語か(言語ごとに一度だけ作る)
+const knownWordsCache = {};
+function isKnownWord(lang, value) {
+  if (!knownWordsCache[lang]) {
+    const words = ((WORDS[lang] && WORDS[lang].list) || []).map(([word]) => normalize(word));
+    const idioms = (BUILTIN_IDIOMS[lang] || []).map(([word]) => normalize(word));
+    knownWordsCache[lang] = new Set(words.concat(idioms));
+  }
+  return knownWordsCache[lang].has(value);
+}
+// 惜しい: アクセント記号だけの違い、または1文字だけの違い(4文字以上の語)。
+// 別の実在する語(form と from など)を書いたときは、取り違えなので惜しいにしない。
+function isCloseAnswer(typed, word) {
+  const a = normalize(typed), b = normalize(word);
+  if (!a || isKnownWord(selectedLang, a)) return false;
+  return stripAccents(a) === stripAccents(b) || (b.length >= 4 && editDistance(a, b) === 1);
+}
+// 正解の綴りのうち、入力と合っていない文字に印を付ける(最長共通部分列で対応を取る)
+function diffAnswerHTML(typed, word) {
+  const a = [...normalize(typed)];
+  const b = [...word.normalize("NFC")];
+  const lower = b.map(c => c.toLowerCase());
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) {
+    for (let j = b.length - 1; j >= 0; j--) {
+      dp[i][j] = a[i] === lower[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const matched = new Array(b.length).fill(false);
+  for (let i = 0, j = 0; i < a.length && j < b.length;) {
+    if (a[i] === lower[j]) { matched[j] = true; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
+  }
+  // 続けて違う文字は1つの印にまとめる
+  let html = "";
+  for (let j = 0; j < b.length;) {
+    let k = j;
+    while (k < b.length && matched[k] === matched[j]) k++;
+    const text = escapeHTML(b.slice(j, k).join(""));
+    html += matched[j] ? text : `<mark>${text}</mark>`;
+    j = k;
+  }
+  return html;
+}
+function renderTyping({ word, meaning, mode }) {
+  const dictation = mode === "dictation";
   const meaningEl = document.getElementById("typingMeaning");
-  meaningEl.textContent = meaning;
-  fitFont(meaningEl, meaning, TYPING_SIZES);
+  const question = dictation ? "🎧 聞こえた語の綴りは?" : meaning;
+  meaningEl.textContent = question;
+  fitFont(meaningEl, question, TYPING_SIZES);
   replayAnim(meaningEl, "pop");
   const fb = document.getElementById("typingFeedback");
   fb.textContent = "";
@@ -1664,24 +2246,41 @@ function renderTyping(word, meaning) {
   const input = document.getElementById("typingInput");
   input.value = "";
   input.disabled = false;
-  input.classList.remove("input-ok", "input-ng");
+  input.classList.remove("input-ok", "input-ng", "input-close");
   document.getElementById("typingSubmitBtn").disabled = false;
   document.getElementById("typingSkipBtn").disabled = false;
   input.focus();
+  if (dictation) speakText(word);
 }
 function checkTyping(skip) {
-  const { word } = session.words[session.index];
+  const { word, meaning, mode, example, exampleJa } = session.words[session.index];
   const input = document.getElementById("typingInput");
   const fb = document.getElementById("typingFeedback");
   if (input.disabled) return;
-  const isCorrect = !skip && normalize(input.value) === normalize(word);
-  fb.textContent = isCorrect ? "⭕ 正解!" : `❌ 正しくは「${word}」`;
-  fb.className = "feedback " + (isCorrect ? "ok" : "ng");
-  input.classList.add(isCorrect ? "input-ok" : "input-ng");
+  markAnswered();
+  const typed = skip ? "" : input.value;
+  const isCorrect = normalize(typed) === normalize(word);
+  // 惜しいときは正解扱いにして、次の復習を早める(あいまいと同じ扱い)
+  const isClose = !isCorrect && isCloseAnswer(typed, word);
+  const answerHTML = typed.trim() && !isCorrect ? diffAnswerHTML(typed, word) : escapeHTML(word);
+  // 例文は、答えた語を色付けして見せる
+  const parts = example ? splitAtWord(example, word) : null;
+  const exampleHTML = example
+    ? `<div class="feedback-sub word-example">${parts ? clozeHTML(parts, "", true) : escapeHTML(example)}</div>` +
+      (exampleJa ? `<div class="feedback-sub word-example-ja" style="margin-top:0">${escapeHTML(exampleJa)}</div>` : "")
+    : "";
+  const extra = (mode === "dictation" ? `<div class="feedback-sub">${escapeHTML(meaning)}</div>` : "") + exampleHTML + noteHTML(word);
+  fb.innerHTML = isCorrect ? `⭕ 正解!${extra}`
+    : isClose ? `🔶 惜しい!正しくは「${answerHTML}」${extra}`
+    : `❌ 正しくは「${answerHTML}」${extra}`;
+  const state = isCorrect ? "ok" : isClose ? "close" : "ng";
+  fb.className = `feedback ${state}`;
+  input.classList.add(`input-${state}`);
   input.disabled = true;
   document.getElementById("typingSubmitBtn").disabled = true;
   document.getElementById("typingSkipBtn").disabled = true;
-  setTimeout(() => advance(isCorrect), 1200);
+  // 間違えたときは、印の付いた綴りを確認できるよう少し長めに表示する
+  setTimeout(() => advance(isCorrect || isClose, isClose), isCorrect ? 1200 : 2200);
 }
 document.getElementById("typingSubmitBtn").addEventListener("click", () => checkTyping(false));
 document.getElementById("typingSkipBtn").addEventListener("click", () => checkTyping(true));

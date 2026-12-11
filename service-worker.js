@@ -1,8 +1,9 @@
-const CACHE_NAME = "vocab-v8";
+const CACHE_NAME = "vocab-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./words.js",
+  "./fixes.js",
   "./idioms.js",
   "./manifest.webmanifest",
   "./icon.svg"
@@ -35,6 +36,19 @@ self.addEventListener("fetch", event => {
         })
         .catch(() => caches.match("./index.html"))
     );
+    return;
+  }
+
+  // 例文(examples/<言語>.json)は言語ごとに約1MBあるため、最初の起動ではまとめて取らず、
+  // 使った言語の分だけ保存して、以降はオフラインでも使えるようにする。
+  if (new URL(event.request.url).pathname.includes("/examples/")) {
+    event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+      }
+      return response;
+    })));
     return;
   }
 
